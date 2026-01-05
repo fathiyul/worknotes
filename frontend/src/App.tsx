@@ -105,17 +105,6 @@ function App() {
 
   return (
     <div className="app">
-      <header className="app-header">
-        <div className="header-content">
-          <h1>Worknotes</h1>
-          <p className="subtitle">
-            Daily notes, reflections, and quick thoughts.
-          </p>
-        </div>
-        <div className={`header-right ${sidebarVisible ? 'visible' : ''}`}>
-          <SearchBar value={keywords} onChange={setKeywords} />
-        </div>
-      </header>
       <main
         className={`main-content ${sidebarVisible ? 'sidebar-visible' : ''} ${editMode ? 'edit-mode' : ''}`}
       >
@@ -137,6 +126,7 @@ function App() {
         </div>
         <aside className="note-list-panel">
           <div className="note-list-header">
+            <h1 className="sidebar-title">Worknotes</h1>
             <button
               className="btn-new-note full-width"
               onClick={() => {
@@ -146,6 +136,7 @@ function App() {
             >
               + New Note
             </button>
+            <SearchBar value={keywords} onChange={setKeywords} />
           </div>
           <NoteList
             notes={notes}
