@@ -1,9 +1,22 @@
 import NoteListItem from './NoteListItem'
+import type { NoteMetadata } from '../types'
+
+interface NoteListProps {
+  notes: NoteMetadata[]
+  selectedDate: string | null
+  onSelectNote: (date: string) => void
+  loading: boolean
+}
 
 /**
  * NoteList component - displays list of all notes
  */
-export default function NoteList({ notes, selectedDate, onSelectNote, loading }) {
+export default function NoteList({
+  notes,
+  selectedDate,
+  onSelectNote,
+  loading,
+}: NoteListProps) {
   if (loading) {
     return <div className="note-list-loading">Loading notes...</div>
   }

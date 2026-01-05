@@ -3,10 +3,16 @@ import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
 import 'katex/dist/katex.min.css'
 
+import type { Note } from '../types'
+
+interface NotePreviewProps {
+  note: Note | null
+}
+
 /**
  * NotePreview component - renders markdown with LaTeX support
  */
-export default function NotePreview({ note }) {
+export default function NotePreview({ note }: NotePreviewProps) {
   if (!note) {
     return (
       <div className="note-preview-empty">

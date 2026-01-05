@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import SearchBar from './components/SearchBar'
 import NoteList from './components/NoteList'
 import NoteEditor from './components/NoteEditor'
@@ -7,11 +7,12 @@ import { useNotes } from './hooks/useNotes'
 import { useDebounce } from './hooks/useDebounce'
 
 function App() {
-  const [keywords, setKeywords] = useState('')
-  const [selectedDate, setSelectedDate] = useState(null)
-  const debouncedKeywords = useDebounce(keywords, 300)
+  const [keywords, setKeywords] = useState<string>('')
+  const [selectedDate, setSelectedDate] = useState<string | null>(null)
+  const debouncedKeywords = useDebounce<string>(keywords, 300)
 
-  const { notes, currentNote, loading, loadNotes, loadNote, saveNote } = useNotes()
+  const { notes, currentNote, loading, loadNotes, loadNote, saveNote } =
+    useNotes()
 
   // Load today's note on mount
   useEffect(() => {
@@ -22,7 +23,7 @@ function App() {
       }
     }
     init()
-  }, [])
+  }, [loadNote])
 
   // Reload notes list when keywords change
   useEffect(() => {
@@ -34,22 +35,27 @@ function App() {
     if (selectedDate) {
       loadNote(selectedDate)
     }
-  }, [selectedDate])
+  }, [selectedDate, loadNote])
 
-  const handleSelectNote = (date) => {
+  const handleSelectNote = (date: string) => {
     setSelectedDate(date)
   }
 
-  const handleSaveNote = async (date, content) => {
-    await saveNote(date, content)
-  }
+  const handleSaveNote = useCallback(
+    async (date: string, content: string) => {
+      return await saveNote(date, content)
+    },
+    [saveNote]
+  )
 
   return (
     <div className="app">
       <header className="app-header">
         <div className="header-content">
           <h1>Worknotes</h1>
-          <p className="subtitle">Daily notes, reflections, and quick thoughts.</p>
+          <p className="subtitle">
+            Daily notes, reflections, and quick thoughts.
+          </p>
         </div>
         <SearchBar value={keywords} onChange={setKeywords} />
       </header>
@@ -63,7 +69,11 @@ function App() {
           />
         </aside>
         <section className="editor-panel">
-          <NoteEditor note={currentNote} onSave={handleSaveNote} />
+          <NoteEditor
+            key={currentNote?.metadata?.date || 'empty'}
+            note={currentNote}
+            onSave={handleSaveNote}
+          />
         </section>
         <section className="preview-panel">
           <NotePreview note={currentNote} />

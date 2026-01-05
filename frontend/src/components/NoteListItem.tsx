@@ -3,14 +3,25 @@ import TagBadge from './TagBadge'
 /**
  * NoteListItem component - displays a single note in the list
  */
+interface NoteListItemProps {
+  date: string
+  formattedDate: string
+  title: string
+  tags: string[]
+  isSelected: boolean
+  onClick: () => void
+}
+
+/**
+ * NoteListItem component - displays a single note in the list
+ */
 export default function NoteListItem({
-  date,
   formattedDate,
   title,
   tags,
   isSelected,
   onClick,
-}) {
+}: NoteListItemProps) {
   return (
     <div
       className={`note-list-item ${isSelected ? 'selected' : ''}`}

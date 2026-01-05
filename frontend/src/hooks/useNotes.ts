@@ -1,21 +1,22 @@
 import { useState, useCallback } from 'react'
 import { notesApi } from '../services/api'
+import type { Note, NoteMetadata } from '../types'
 
 /**
  * Custom hook for managing notes state and API interactions
  * @returns {Object} Notes state and operations
  */
 export function useNotes() {
-  const [notes, setNotes] = useState([])
-  const [currentNote, setCurrentNote] = useState(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
+  const [notes, setNotes] = useState<NoteMetadata[]>([])
+  const [currentNote, setCurrentNote] = useState<Note | null>(null)
+  const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string | null>(null)
 
   /**
    * Load list of notes with optional keyword filter
    * @param {string} keywords - Comma-separated keywords
    */
-  const loadNotes = useCallback(async (keywords = '') => {
+  const loadNotes = useCallback(async (keywords: string = '') => {
     setLoading(true)
     setError(null)
     try {
@@ -33,7 +34,7 @@ export function useNotes() {
    * Load a specific note by date
    * @param {string} date - Date in YYMMDD format or 'today'
    */
-  const loadNote = useCallback(async (date) => {
+  const loadNote = useCallback(async (date: string) => {
     setLoading(true)
     setError(null)
     try {
@@ -55,7 +56,7 @@ export function useNotes() {
    * @param {string} content - New content
    */
   const saveNote = useCallback(
-    async (date, content) => {
+    async (date: string, content: string) => {
       setError(null)
       try {
         const data = await notesApi.updateNote(date, content)
@@ -78,7 +79,7 @@ export function useNotes() {
    * @param {string} content - Initial content
    */
   const createNote = useCallback(
-    async (date, content = '') => {
+    async (date: string, content: string = '') => {
       setError(null)
       try {
         const data = await notesApi.createNote(date, content)
@@ -99,7 +100,7 @@ export function useNotes() {
    * @param {string} date - Date in YYMMDD format
    */
   const deleteNote = useCallback(
-    async (date) => {
+    async (date: string) => {
       setError(null)
       try {
         await notesApi.deleteNote(date)

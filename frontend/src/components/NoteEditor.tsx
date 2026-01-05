@@ -1,28 +1,32 @@
 import { useState, useEffect } from 'react'
 import { useDebounce } from '../hooks/useDebounce'
+import type { Note } from '../types'
+
+interface NoteEditorProps {
+  note: Note | null
+  onSave: (date: string, content: string) => Promise<Note>
+}
 
 /**
  * NoteEditor component - textarea for editing note content with autosave
  */
-export default function NoteEditor({ note, onSave }) {
-  const [localContent, setLocalContent] = useState('')
-  const [saveStatus, setSaveStatus] = useState('saved')
-  const debouncedContent = useDebounce(localContent, 1000)
-
-  // Update local content when note changes
-  useEffect(() => {
-    if (note) {
-      setLocalContent(note.content || '')
-      setSaveStatus('saved')
-    }
-  }, [note?.metadata?.date]) // Only reset when switching notes
+export default function NoteEditor({ note, onSave }: NoteEditorProps) {
+  // Initialize state directly from prop (works because we use key in parent)
+  const [localContent, setLocalContent] = useState<string>(note?.content || '')
+  const [saveStatus, setSaveStatus] = useState<string>('saved')
+  const debouncedContent = useDebounce<string>(localContent, 1000)
 
   // Auto-save when debounced content changes
   useEffect(() => {
     if (!note) return
 
     // Only save if content actually changed
+    // We compare with note.content allowing for some drift if user typed fast,
+    // but mainly we want to avoid saving initial load.
+    // However, since we reset on key change, debouncedContent starts as initial content.
+    // So this check is still valid.
     if (debouncedContent !== note.content) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSaveStatus('saving...')
       onSave(note.metadata.date, debouncedContent)
         .then(() => {
@@ -32,13 +36,15 @@ export default function NoteEditor({ note, onSave }) {
           setSaveStatus('error saving')
         })
     }
-  }, [debouncedContent])
+  }, [debouncedContent, note, onSave])
 
   if (!note) {
     return (
       <div className="note-editor-empty">
         <p>No note selected</p>
-        <p className="note-editor-hint">Select a note from the list or create a new one</p>
+        <p className="note-editor-hint">
+          Select a note from the list or create a new one
+        </p>
       </div>
     )
   }

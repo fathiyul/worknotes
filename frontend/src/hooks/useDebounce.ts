@@ -6,8 +6,8 @@ import { useState, useEffect } from 'react'
  * @param {number} delay - Delay in milliseconds
  * @returns {*} Debounced value
  */
-export function useDebounce(value, delay) {
-  const [debouncedValue, setDebouncedValue] = useState(value)
+export function useDebounce<T>(value: T, delay: number): T {
+  const [debouncedValue, setDebouncedValue] = useState<T>(value)
 
   useEffect(() => {
     // Set up the timeout

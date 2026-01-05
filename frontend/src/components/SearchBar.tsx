@@ -1,7 +1,12 @@
+interface SearchBarProps {
+  value: string
+  onChange: (value: string) => void
+}
+
 /**
  * SearchBar component - input for keyword filtering
  */
-export default function SearchBar({ value, onChange }) {
+export default function SearchBar({ value, onChange }: SearchBarProps) {
   return (
     <input
       type="text"
