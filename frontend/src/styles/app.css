@@ -99,7 +99,7 @@ body {
 .content-toolbar {
   position: absolute;
   top: 1rem;
-  left: 1rem;
+  right: 1rem;
   z-index: 100;
   display: flex;
   gap: 0.5rem;
@@ -138,6 +138,7 @@ body {
   border-right: 1px solid #e0e0e0;
   overflow-y: auto;
   display: none;
+  flex-direction: column;
 }
 
 .main-content.sidebar-visible .note-list-panel {
@@ -146,6 +147,8 @@ body {
 
 .note-list {
   padding: 0;
+  flex: 1;
+  overflow-y: auto;
 }
 
 .note-list-item {
@@ -595,7 +598,8 @@ body {
 
 .note-list-header {
   padding: 1rem;
-  padding-bottom: 0;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
 }
 
 .btn-new-note {
