@@ -119,6 +119,37 @@ export function useNotes() {
     [loadNotes, currentNote]
   )
 
+  /**
+   * Rename a note (create new with same content, delete old)
+   * @param {string} oldDate - Old date in YYMMDD format
+   * @param {string} newDate - New date in YYMMDD format
+   */
+  const renameNote = useCallback(
+    async (oldDate: string, newDate: string) => {
+      setError(null)
+      try {
+        if (!currentNote) throw new Error('No note selected')
+
+        // 1. Create new note with current content
+        await notesApi.createNote(newDate, currentNote.content)
+
+        // 2. Delete old note
+        await notesApi.deleteNote(oldDate)
+
+        // 3. Refresh and select new note
+        const newNote = await loadNote(newDate)
+        await loadNotes()
+
+        return newNote
+      } catch (err) {
+        console.error('Failed to rename note:', err)
+        setError('Failed to rename note')
+        throw err
+      }
+    },
+    [loadNotes, loadNote, currentNote]
+  )
+
   return {
     notes,
     currentNote,
@@ -129,5 +160,6 @@ export function useNotes() {
     saveNote,
     createNote,
     deleteNote,
+    renameNote,
   }
 }

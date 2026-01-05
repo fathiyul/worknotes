@@ -389,3 +389,149 @@ body {
     border-right: none;
   }
 }
+
+/* Editor Header Updates */
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.editor-title-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.editable-title {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editable-title:hover .edit-icon {
+  opacity: 1;
+}
+
+.edit-icon {
+  font-size: 0.8em;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.date-edit-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.date-input {
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  width: 120px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.btn-icon {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0.2rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-confirm {
+  color: #4caf50;
+}
+
+.btn-confirm:hover {
+  background-color: #e8f5e9;
+}
+
+.btn-cancel {
+  color: #f44336;
+}
+
+.btn-cancel:hover {
+  background-color: #ffebee;
+}
+
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-delete {
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+  color: #f44336;
+  border: 1px solid #f44336;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-delete:hover {
+  background-color: #fee;
+}
+
+.btn-save {
+  padding: 0.5rem 1rem;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-save:hover {
+  background-color: #357abd;
+}
+
+.btn-save:disabled {
+  background-color: #a0c4eb;
+  cursor: not-allowed;
+}
+
+/* Header Actions */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.note-list-header {
+  padding: 1rem;
+  padding-bottom: 0;
+}
+
+.btn-new-note {
+  padding: 0.75rem 1rem;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.btn-new-note.full-width {
+  width: 100%;
+}
+
+.btn-new-note:hover {
+  background-color: #357abd;
+}
