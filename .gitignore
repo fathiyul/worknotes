@@ -50,4 +50,4 @@ Thumbs.db
 .env.local
 
 # Notes (keep the directory, not the files if you want version control)
-# notes/*.md
+notes/*.md
