@@ -25,6 +25,8 @@ function App() {
 
   const [isNewNoteModalOpen, setIsNewNoteModalOpen] = useState(false)
   const [newNoteDate, setNewNoteDate] = useState('')
+  const [sidebarVisible, setSidebarVisible] = useState(false)
+  const [editMode, setEditMode] = useState(false)
 
   // Load today's note on mount
   useEffect(() => {
@@ -110,11 +112,29 @@ function App() {
             Daily notes, reflections, and quick thoughts.
           </p>
         </div>
-        <div className="header-right">
+        <div className={`header-right ${sidebarVisible ? 'visible' : ''}`}>
           <SearchBar value={keywords} onChange={setKeywords} />
         </div>
       </header>
-      <main className="main-content">
+      <main
+        className={`main-content ${sidebarVisible ? 'sidebar-visible' : ''} ${editMode ? 'edit-mode' : ''}`}
+      >
+        <div className="content-toolbar">
+          <button
+            className={`toolbar-btn ${sidebarVisible ? 'active' : ''}`}
+            onClick={() => setSidebarVisible(!sidebarVisible)}
+            title={sidebarVisible ? 'Hide notes list' : 'Show notes list'}
+          >
+            {sidebarVisible ? '✕' : '☰'} Notes
+          </button>
+          <button
+            className={`toolbar-btn ${editMode ? 'active' : ''}`}
+            onClick={() => setEditMode(!editMode)}
+            title={editMode ? 'Hide editor' : 'Show editor'}
+          >
+            ✎ Edit
+          </button>
+        </div>
         <aside className="note-list-panel">
           <div className="note-list-header">
             <button
