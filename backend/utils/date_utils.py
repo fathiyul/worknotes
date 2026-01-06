@@ -42,8 +42,8 @@ def format_date_human(d: date) -> str:
     """
     today = date.today()
     if d.year == today.year:
-        return d.strftime("%b %-d")
-    return d.strftime("%b %-d, %Y")
+        return d.strftime("%a, %b %-d")
+    return d.strftime("%a, %b %-d, %Y")
 
 
 def get_today_yymmdd() -> str:
