@@ -2,6 +2,8 @@
 
 A minimalistic daily worknotes web application with support for keyword filtering and LaTeX math rendering.
 
+![Worknotes Preview](assets/ss-worknotes.png)
+
 ## Features
 
 - **Three-panel layout**: Note list, markdown editor, and live preview
