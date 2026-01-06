@@ -44,9 +44,9 @@ class ParserService:
             return []
 
         # Find all hashtags using regex
-        # Pattern: # followed by word characters (letters, numbers, underscore)
-        # but not at the start of a line (to avoid markdown headings)
-        pattern = r'(?<!^)(?<!\n)#(\w+)'
+        # Pattern: # followed by word characters, preceded by start of line or whitespace
+        # This handles start of line tags, and avoids matching URL fragments (which have no space before #)
+        pattern = r'(?:^|\s)#(\w+)'
         tags = re.findall(pattern, content, re.MULTILINE)
 
         # Return unique, sorted list

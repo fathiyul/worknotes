@@ -27,14 +27,15 @@ Check #multiple #tags.
         assert "multiple" in tags
         assert "tags" in tags
         
-        # Should exclude "NotATag" because it's at start of line (likely heading)
-        # Wait, the regex `(?<!^)(?<!\n)#(\w+)` excludes start of line.
-        # But `#NotATag` is at start of line in the string?
-        # If it's a heading `# Heading`, it matches `#`.
-        # If it's `#NotATag`, it matches `#`.
-        # So "NotATag" should NOT be extracted.
-        assert "NotATag" not in tags
+        # "NotATag" IS a tag now because it starts the line but has no space (so not a header)
+        assert "NotATag" in tags
+        # "Heading" is NOT a tag because of the space after #
         assert "Heading" not in tags
+
+        # URL check
+        url_content = "Check http://example.com/#anchor"
+        url_tags = ParserService.extract_tags(url_content)
+        assert "anchor" not in url_tags
 
     def test_extract_preview(self):
         content = """# Title
